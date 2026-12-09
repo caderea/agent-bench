@@ -1,0 +1,6 @@
+name: alfworld
+data_dir: ${ALFWORLD_DATA}      # dir containing base_config.yaml (MPO data/alfworld)
+split: test                     # test = eval_out_of_distribution = valid_unseen (134)
+step_budget: 50                 # B (VBL Table C.1)
+executor_max_tokens: 512
+history_char_limit: null

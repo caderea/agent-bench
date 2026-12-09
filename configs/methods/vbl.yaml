@@ -1,0 +1,18 @@
+name: vbl
+# VBL Table C.1 (shared across benchmarks)
+d_max: 6                # max stack depth
+n_max: 8                # TRANSIENT retry limit per goal
+l_push: 4               # pushes allowed per goal
+l_push_root: 1          # pushes allowed on the root goal
+l_bt: 3                 # BacktrackTo allowance per target goal
+k_diag: 2               # consecutive failures before Diagnose
+llm_call_budget_factor: 2   # LLM-call budget = factor * B (executor + controller calls)
+verify_max_tokens: 200
+diagnose_max_tokens: 300
+summarize_with_llm: true
+summarize_max_tokens: 96
+retrieve_k: 3
+recent_window: 6        # recent (action, observation) pairs shown to Verify / Diagnose
+# Ablations (VBL Table 4)
+enable_verify: true
+enable_diagnose: true

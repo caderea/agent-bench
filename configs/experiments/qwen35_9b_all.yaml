@@ -1,0 +1,13 @@
+# Full Table-2 reproduction for Qwen3.5-9B.
+exp_name: qwen35_9b
+methods: [nothinking, reflact, vbl]
+envs: [alfworld, sciworld, appworld_normal, appworld_challenge]
+n_runs: 1
+seeds: [0]
+max_workers: 8
+llm:
+  backend: sagemaker
+  sagemaker:
+    endpoint_name: qwen35-9b
+    region: us-east-1
+output_dir: results

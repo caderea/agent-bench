@@ -1,0 +1,9 @@
+name: sciworld
+data_dir: ${SCIWORLD_DATA}      # dir with test_indices.json, taskname2id.json (MPO data/sciworld)
+jar_path: null                  # optional custom scienceworld.jar (MPO env_libs/scienceworld/scienceworld.jar)
+split: test                     # 211 episodes / 24 task types
+simplification: easy            # as in MPO/ETO
+step_budget: 50
+executor_max_tokens: 512
+success_threshold: 0.7          # ReflAct App. D: success iff progress reward >= 0.7
+history_char_limit: null

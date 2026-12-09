@@ -1,0 +1,4 @@
+name: mock
+step_budget: 12
+executor_max_tokens: 256
+n_tasks: 3

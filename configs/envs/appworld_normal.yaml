@@ -1,0 +1,7 @@
+name: appworld
+split: test_normal              # 168 tasks
+step_budget: 40
+executor_max_tokens: 1536
+history_char_limit: 20000       # VBL App. G
+max_output_chars: 6000          # truncate a single execution output shown to the model
+experiment_name: agentbench

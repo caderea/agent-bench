@@ -1,0 +1,7 @@
+name: appworld
+split: test_challenge           # 417 tasks
+step_budget: 60
+executor_max_tokens: 1536
+history_char_limit: 20000
+max_output_chars: 6000
+experiment_name: agentbench

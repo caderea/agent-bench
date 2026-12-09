@@ -1,0 +1,494 @@
+{
+ "pick_and_place": [
+  {
+   "role": "user",
+   "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a countertop 1, a garbagecan 1, a handtowelholder 2, a handtowelholder 1, a sinkbasin 2, a sinkbasin 1, a toilet 1, a toiletpaperhanger 1, and a towelholder 1.\nYour task is to: put some spraybottle on toilet."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to cabinet 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the cabinet 1, you see a cloth 1, a soapbar 1, a soapbottle 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to cabinet 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: The cabinet 2 is closed."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: open cabinet 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You open the cabinet 2. The cabinet 2 is open. In it, you see a candle 1, and a spraybottle 2."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: take spraybottle 2 from cabinet 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You pick up the spraybottle 2 from the cabinet 2."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to toilet 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the toilet 1, you see a soapbottle 2."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: put spraybottle 2 in/on toilet 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You put the spraybottle 2 in/on the toilet 1."
+  }
+ ],
+ "pick_clean_then_place": [
+  {
+   "role": "user",
+   "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 1, a diningtable 1, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a shelf 3, a shelf 2, a shelf 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: put a clean lettuce in diningtable."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to fridge 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: The fridge 1 is closed."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: open fridge 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You open the fridge 1. The fridge 1 is open. In it, you see a cup 3, a egg 2, a potato 3, and a potato 2."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to diningtable 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a lettuce 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: take lettuce 1 from diningtable 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You pick up the lettuce 1 from the diningtable 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to sinkbasin 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the sinkbasin 1, you see a apple 2, a ladle 2, a spoon 1, and a tomato 3."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: clean lettuce 1 with sinkbasin 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You clean the lettuce 1 using the sinkbasin 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to diningtable 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the diningtable 1, you see a apple 1, a bread 1, a butterknife 2, a cup 2, a fork 2, a knife 2, a knife 1, a ladle 1, a mug 2, a mug 1, a pan 2, a peppershaker 1, a spatula 3, a tomato 2, and a tomato 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: put lettuce 1 in/on diningtable 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You put the lettuce 1 in/on the diningtable 1."
+  }
+ ],
+ "pick_heat_then_place": [
+  {
+   "role": "user",
+   "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 3, a countertop 2, a countertop 1, a diningtable 1, a drawer 6, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: heat some egg and put it in diningtable."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: open fridge 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You open the fridge 1. The fridge 1 is open. In it, you see a lettuce 2, a mug 2, and a potato 3."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to countertop 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the countertop 1, you see a bread 1, a fork 1, and a saltshaker 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to countertop 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the countertop 2, you see nothing."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to countertop 3"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the countertop 3, you see a bowl 1, a butterknife 1, a egg 2, a kettle 2, a plate 1, a sink 1, and a spatula 2."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: take egg 2 from countertop 3"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You pick up the egg 2 from the countertop 3."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to microwave 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: The microwave 1 is closed."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: heat egg 2 with microwave 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You heat the egg 2 using the microwave 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to diningtable 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the diningtable 1, you see a apple 2, a bread 3, a egg 1, a kettle 1, a knife 1, a mug 1, a papertowelroll 1, a peppershaker 2, a potato 1, a soapbottle 1, and a spatula 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: put egg 2 in/on diningtable 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You put the egg 2 in/on the diningtable 1."
+  }
+ ],
+ "pick_cool_then_place": [
+  {
+   "role": "user",
+   "content": "You are in the middle of a room. Looking quickly around you, you see a cabinet 16, a cabinet 15, a cabinet 14, a cabinet 13, a cabinet 12, a cabinet 11, a cabinet 10, a cabinet 9, a cabinet 8, a cabinet 7, a cabinet 6, a cabinet 5, a cabinet 4, a cabinet 3, a cabinet 2, a cabinet 1, a coffeemachine 1, a countertop 2, a countertop 1, a diningtable 1, a drawer 5, a drawer 4, a drawer 3, a drawer 2, a drawer 1, a fridge 1, a garbagecan 1, a microwave 1, a safe 1, a sinkbasin 1, a stoveburner 4, a stoveburner 3, a stoveburner 2, a stoveburner 1, and a toaster 1.\nYour task is to: cool some pan and put it in stoveburner."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to stoveburner 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the stoveburner 1, you see nothing."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to stoveburner 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the stoveburner 2, you see a pot 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to stoveburner 3"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the stoveburner 3, you see a pan 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: take pan 1 from stoveburner 3"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You pick up the pan 1 from the stoveburner 3."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to fridge 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: The fridge 1 is closed."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: cool pan 1 with fridge 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You cool the pan 1 using the fridge 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to stoveburner 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the stoveburner 1, you see nothing."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: put pan 1 in/on stoveburner 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You put the pan 1 in/on the stoveburner 1."
+  }
+ ],
+ "pick_two_obj": [
+  {
+   "role": "user",
+   "content": "You are in the middle of a room. Looking quickly around you, you see a armchair 2, a armchair 1, a bed 1, a countertop 1, a diningtable 1, a drawer 2, a drawer 1, a dresser 1, a garbagecan 1, a laundryhamper 1, and a sidetable 1.\nYour task is to: put two creditcard in dresser."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to drawer 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: The drawer 1 is closed."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: open drawer 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You open the drawer 1. The drawer 1 is open. In it, you see a book 1, a cd 1, and a pen 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to drawer 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: The drawer 2 is closed."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: open drawer 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You open the drawer 2. The drawer 2 is open. In it, you see nothing."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to countertop 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the countertop 1, you see a cellphone 2, a creditcard 4, a creditcard 3, a creditcard 2, a mirror 1, a pencil 2, and a pencil 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: take creditcard 2 from countertop 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You pick up the creditcard 2 from the countertop 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to dresser 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the dresser 1, you see a mug 1, and a television 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: put creditcard 2 in/on dresser 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You put the creditcard 2 in/on the dresser 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to countertop 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the countertop 1, you see a cellphone 2, a creditcard 4, a creditcard 3, a mirror 1, a pencil 2, and a pencil 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: take creditcard 3 from countertop 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You pick up the creditcard 3 from the countertop 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to dresser 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the dresser 1, you see a creditcard 2, a mug 1, and a television 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: put creditcard 3 in/on dresser 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You put the creditcard 3 in/on the dresser 1."
+  }
+ ],
+ "look_at_obj": [
+  {
+   "role": "user",
+   "content": "You are in the middle of a room. Looking quickly around you, you see a bed 1, a desk 1, a drawer 3, a drawer 2, a drawer 1, a garbagecan 1, a safe 1, a shelf 5, a shelf 4, a shelf 3, a shelf 2, a shelf 1, a sidetable 2, and a sidetable 1.\nYour task is to: look at bowl under the desklamp."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to drawer 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the drawer 1, you see nothing."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to drawer 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: The drawer 2 is closed."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: open drawer 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You open the drawer 2. The drawer 2 is open. In it, you see nothing."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to drawer 3"
+  },
+  {
+   "role": "user",
+   "content": "Observation: The drawer 3 is closed."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: open drawer 3"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You open the drawer 3. The drawer 3 is open. In it, you see nothing."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to desk 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the desk 1, you see a alarmclock 2, a book 1, a cellphone 1, a keychain 1, a laptop 2, a laptop 1, and a pen 3."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to sidetable 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the sidetable 1, you see a cd 1, a pen 1, and a pencil 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to shelf 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the shelf 1, you see nothing."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to shelf 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the shelf 2, you see a bowl 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: take bowl 1 from shelf 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You pick up the bowl 1 from the shelf 2."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to desk 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the desk 1, you see a alarmclock 2, a book 1, a cellphone 1, a keychain 1, a laptop 2, a laptop 1, and a pen 3."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to sidetable 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the sidetable 1, you see a cd 1, a pen 1, and a pencil 1."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: go to sidetable 2"
+  },
+  {
+   "role": "user",
+   "content": "Observation: On the sidetable 2, you see a alarmclock 1, a desklamp 1, and a pen 2."
+  },
+  {
+   "role": "assistant",
+   "content": "Action: use desklamp 1"
+  },
+  {
+   "role": "user",
+   "content": "Observation: You turn on the desklamp 1."
+  }
+ ]
+}

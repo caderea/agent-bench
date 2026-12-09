@@ -1,0 +1,33 @@
+# Shared defaults. Experiment files under experiments/ override any key here.
+llm:
+  backend: sagemaker            # sagemaker | openai | mock
+  sagemaker:
+    endpoint_name: qwen35-9b    # <-- your SageMaker endpoint name
+    region: us-east-1
+    inference_component: null   # set if the endpoint uses inference components
+    payload_style: messages     # messages = OpenAI-chat schema (LMI / vLLM containers)
+    read_timeout: 300
+  openai:                       # optional: any OpenAI-compatible server (e.g. local vLLM)
+    base_url: http://localhost:8000/v1
+    api_key: EMPTY
+    model: Qwen3.5-9B
+  max_retries: 6
+  # Decoding (VBL App. C/G): greedy, no nucleus truncation, same for every method.
+  temperature: 0.0
+  top_p: null
+  seed: null                    # filled per run from `seeds` by the runner
+  enable_thinking: false        # Qwen3.5 chat_template_kwargs.enable_thinking
+  extra_body: {}                # passed through verbatim into the request payload
+
+tokenizer:
+  name: Qwen/Qwen3.5-9B         # HF id or local path; used for ALL token counting
+  enable_thinking: false        # must match llm.enable_thinking so counts match what was sent
+
+n_runs: 1                       # how many times every (method, env) case is run
+seeds: [0]                      # run i uses seeds[i % len(seeds)]
+temperature_override: null      # e.g. 0.7 to study run-to-run variance (paper setting is 0)
+max_workers: 4                  # parallel episodes per (method, env, run)
+task_limit: null                # e.g. 5 for a smoke test
+task_ids: null                  # optional explicit list of task ids
+output_dir: results
+log_trajectory: true            # store full message history in each episode file

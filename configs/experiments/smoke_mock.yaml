@@ -1,0 +1,10 @@
+# Offline smoke test: mock LLM + mock environment, no SageMaker / env install needed.
+exp_name: smoke_mock
+methods: [nothinking, react, reflact, vbl]
+envs: [mock]
+n_runs: 2
+seeds: [0, 1]
+max_workers: 1
+llm:
+  backend: mock
+output_dir: results

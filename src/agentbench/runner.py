@@ -92,11 +92,12 @@ def _worker(task_ids, env_cfg, method_cfg, llm_cfg, tok_cfg, out_dir, meta, log_
             progress["errors"] = progress["errors"] + int(not ok)
             progress["tokens"] = progress["tokens"] + tokens
             n, s, er, tok = progress["done"], progress["success"], progress["errors"], progress["tokens"]
-            total, t_start = progress["total"], progress["t_start"]
+            total, t_start, n0 = progress["total"], progress["t_start"], progress["done_at_start"]
+            # counts include episodes finished in earlier launches; ETA uses only this launch's pace
             log.info("%s %d/%d task=%s %s steps=%d tokens=%s | SR=%.1f%% (%d/%d) errors=%d total_tokens=%s ETA %s",
                      tag, n, total, tid, ("success" if success else "fail") if ok else "ERROR", steps,
                      f"{tokens:,}", 100 * s / max(1, n - er), s, n - er, er, f"{tok:,}",
-                     logutil.fmt_eta(time.time() - t_start, n, total))
+                     logutil.fmt_eta(time.time() - t_start, n - n0, total - n0))
     env.close()
     return done
 
@@ -173,11 +174,22 @@ def _run_case(cfg, root, env_key, env_cfg, ids, run_idx, seed, m, workers, mgr, 
     _write_json(out_dir / "config.json", {**meta, "llm": llm_cfg, "tokenizer": cfg["tokenizer"],
                                           "env_cfg": env_cfg, "method_cfg": method_cfg, "n_tasks": len(ids)})
     pending = [t for t in ids if not (out_dir / "episodes" / f"{_safe(t)}.json").exists()]
-    log.info("%s START seed=%s temperature=%s: %d/%d already done, %d pending -> %s",
-             tag, seed, llm_cfg.get("temperature"), len(ids) - len(pending), len(ids), len(pending), out_dir)
+    # resume: seed the progress counters with episodes finished in earlier launches
+    prev_n = prev_s = prev_tok = 0
+    for t in ids:
+        p = out_dir / "episodes" / f"{_safe(t)}.json"
+        if p.exists():
+            e = json.load(open(p))
+            prev_n += 1
+            prev_s += int(e["success"])
+            prev_tok += e["tokens"]["total_tokens"]
+    log.info("%s START seed=%s temperature=%s: %d/%d already done (SR=%.1f%%, tokens=%s), %d pending -> %s",
+             tag, seed, llm_cfg.get("temperature"), prev_n, len(ids), 100 * prev_s / max(1, prev_n),
+             f"{prev_tok:,}", len(pending), out_dir)
     t0 = time.time()
     if pending:
-        init = {"done": 0, "success": 0, "errors": 0, "tokens": 0, "total": len(pending), "t_start": t0}
+        init = {"done": prev_n, "success": prev_s, "errors": 0, "tokens": prev_tok, "total": len(ids),
+                "t_start": t0, "done_at_start": prev_n}
         args = (env_cfg, method_cfg, llm_cfg, cfg["tokenizer"], str(out_dir), meta,
                 cfg.get("log_trajectory", True))
         if workers <= 1:

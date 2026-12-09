@@ -26,6 +26,11 @@ python scripts/run.py --config configs/experiments/qwen35_9b_all.yaml --set n_ru
 python scripts/report.py results/qwen35_9b
 ```
 
+**Progress log**: the terminal and `results/<exp>/run.log` print one line per task, with the cumulative success rate (crashed tasks excluded), cumulative tokens, and estimated time remaining. A crash prints its traceback, and LLM-call retries print a WARNING:
+```
+2026-12-09 15:16:04 INFO    [react|alfworld|run0] 37/134 task=36 success steps=14 tokens=42,615 | SR=78.4% (29/37) errors=0 total_tokens=1,623,400 ETA 01:12:30
+```
+
 Interrupted runs can be restarted with the same command: finished episodes are skipped, and failed ones (`errors/`) are rerun.
 Any config key can be overridden with `--set a.b=value` (YAML syntax), e.g. `--set "methods=[vbl]" --set "envs=[alfworld]"`.
 

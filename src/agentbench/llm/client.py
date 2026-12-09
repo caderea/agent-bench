@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import json
+import logging
 import random
 import re
 import time
 from typing import Any
 
 from .tokens import CallRecord, CharCounter, TokenCounter, TokenLedger
+
+log = logging.getLogger("agentbench.llm")
 
 
 class _Backend:
@@ -162,6 +165,7 @@ class LLM:
                 break
             except Exception as e:  # throttling / transient endpoint errors
                 last_err = e
+                log.warning("LLM call failed (attempt %d), retrying: %r", attempt + 1, e)
                 time.sleep(min(60, 2 ** attempt + random.random()))
         else:
             raise RuntimeError(f"LLM call failed after retries: {last_err!r}")

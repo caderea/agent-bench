@@ -99,6 +99,7 @@ Protocol:
 - Supervisor information: apis.supervisor.show_profile(), apis.supervisor.show_account_passwords(), apis.supervisor.show_addresses(), apis.supervisor.show_payment_cards().
 - Most app APIs require an access_token. Obtain it with apis.<app>.login(username=<the supervisor's email or phone number, as that app's docs say>, password=<that app's password>) and pass access_token=... to protected APIs.
 - Paginated APIs return one page at a time; loop over page_index until an empty page is returned.
+- Write small chunks of code and only one chunk of code in every step. Make sure everything is working correctly before making any irreversible change.
 - Do not make up values; read them from APIs. Do not perform actions the task did not ask for.
 - When the task is done, call apis.supervisor.complete_task() . If the task asks a question, pass the final answer: apis.supervisor.complete_task(answer=<answer>) . If you cannot complete the task, call apis.supervisor.complete_task(status="fail").
 """

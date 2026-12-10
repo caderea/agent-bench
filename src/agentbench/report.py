@@ -51,6 +51,7 @@ def summarize_case(case_dir: Path, expected: int | None = None) -> dict:
         "success_rate": sr,
         "avg_reward": (sum(e["reward"] for e in eps) / n) if n else 0.0,
         "avg_steps": (sum(e["steps"] for e in eps) / n) if n else 0.0,
+        "total_steps": sum(e["steps"] for e in eps),
         "total_prompt_tokens": sum(e["tokens"]["prompt_tokens"] for e in eps),
         "total_completion_tokens": sum(e["tokens"]["completion_tokens"] for e in eps),
         "total_tokens": tot,
@@ -64,46 +65,43 @@ def summarize_case(case_dir: Path, expected: int | None = None) -> dict:
     return summary
 
 
-def _ms(xs: list[float]) -> str:
+def _ms(xs: list[float], nd: int = 2) -> str:
     if not xs:
         return "-"
     if len(xs) == 1:
-        return f"{xs[0]:.2f}"
-    return f"{st.mean(xs):.2f} ± {st.stdev(xs):.2f}"
+        return f"{xs[0]:,.{nd}f}"
+    return f"{st.mean(xs):,.{nd}f} ± {st.stdev(xs):,.{nd}f}"
 
 
 def report(exp_dir: Path) -> str:
+    """report.md: one row per (method, env). With several runs, per-episode averages are mean ± std over
+    runs and totals are summed over runs."""
     exp_dir = Path(exp_dir)
     rows = {}
     for case in sorted(exp_dir.glob("*/*/run_*")):
         method, env = case.parts[-3], case.parts[-2]
         s = summarize_case(case)
-        rows.setdefault((method, env), []).append(s)
-    envs = sorted({e for _, e in rows})
-    methods = [m for m in ("nothinking", "react", "reflact", "vbl") if any(k[0] == m for k in rows)]
-    lines = ["## Success rate (%)  —  ours (mean ± std over runs) / paper", "",
-             "| Method | " + " | ".join(envs) + " |", "|---|" + "---|" * len(envs)]
-    for m in methods:
-        cells = []
-        for e in envs:
-            ss = rows.get((m, e), [])
-            ours = _ms([s["success_rate"] for s in ss])
-            paper = PAPER_SR.get(m, {}).get(e)
-            cells.append(f"{ours} / {paper if paper is not None else '-'}  (n={ss[0]['n_episodes'] if ss else 0}, runs={len(ss)})")
-        lines.append(f"| {m} | " + " | ".join(cells) + " |")
-    lines += ["", "## Tokens  —  avg kTok/episode (ours / paper), kTok/S, total tokens", "",
-              "| Method | " + " | ".join(envs) + " |", "|---|" + "---|" * len(envs)]
-    for m in methods:
-        cells = []
-        for e in envs:
-            ss = rows.get((m, e), [])
-            paper = PAPER_KTOK.get(m, {}).get(e)
-            kps = [s["ktok_per_success"] for s in ss if s["ktok_per_success"]]
-            cells.append(f"{_ms([s['avg_ktok'] for s in ss])} / {paper if paper else '-'}; "
-                         f"kTok/S {_ms(kps)}; total {sum(s['total_tokens'] for s in ss):,}")
-        lines.append(f"| {m} | " + " | ".join(cells) + " |")
-    grand = sum(s["total_tokens"] for ss in rows.values() for s in ss)
-    lines += ["", f"**Grand total tokens (all cases, all runs): {grand:,}**"]
+        if s["n_episodes"]:
+            rows.setdefault((method, env), []).append(s)
+    order = ("nothinking", "react", "reflact", "vbl")
+    keys = sorted(rows, key=lambda k: (k[1], order.index(k[0]) if k[0] in order else 99))
+    lines = [f"# Report: {exp_dir.name}", "",
+             "Accuracy = success rate. Avg = per episode (mean ± std over runs); Total = summed over all "
+             "episodes and runs. Tokens = prompt + completion over every LLM call (Qwen3.5 tokenizer).", "",
+             "| Method | Env | Runs | Episodes | Accuracy (%) | Paper (%) | Avg tokens | Total tokens "
+             "| Avg steps | Total steps |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    for m, e in keys:
+        ss = rows[(m, e)]
+        paper = PAPER_SR.get(m, {}).get(e)
+        lines.append(
+            f"| {m} | {e} | {len(ss)} | {sum(s['n_episodes'] for s in ss)} "
+            f"| {_ms([s['success_rate'] for s in ss])} | {paper if paper is not None else '-'} "
+            f"| {_ms([s['avg_ktok'] * 1000 for s in ss], 0)} | {sum(s['total_tokens'] for s in ss):,} "
+            f"| {_ms([s['avg_steps'] for s in ss])} | {sum(s['total_steps'] for s in ss):,} |")
+    grand_tok = sum(s["total_tokens"] for ss in rows.values() for s in ss)
+    grand_steps = sum(s["total_steps"] for ss in rows.values() for s in ss)
+    lines += ["", f"**Grand total (all cases, all runs): {grand_tok:,} tokens, {grand_steps:,} steps**"]
     out = "\n".join(lines)
     (exp_dir / "report.md").write_text(out + "\n")
     json.dump({f"{m}|{e}": ss for (m, e), ss in rows.items()}, open(exp_dir / "report.json", "w"), indent=1)

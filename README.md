@@ -2,7 +2,7 @@
 
 Reproduces the Qwen3.5-9B baseline rows in VBL (Liu et al., 2026, arXiv 2610.41564) Table 2/3.
 Datasets: ALFWorld valid_unseen (134), ScienceWorld test (211), AppWorld test_normal (168) / test_challenge (417).
-`react` is also available (VBL's executor = ReAct, so it's useful for comparison and as an ablation).
+`react` follows the original ReAct design (Yao et al., 2023, arXiv 2210.03629; `methods/react.py`): `think: ...` is an action answered with `OK.`, the original two ALFWorld examples per task type, one line per call (stop at newline). VBL's executor keeps the dense `Thought:/Action:` ReAct prompt from ReflAct/VBL, so the paper's ReAct column in report.md is not directly comparable.
 
 ## Quick start
 

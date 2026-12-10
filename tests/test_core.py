@@ -130,3 +130,20 @@ def test_mock_end_to_end(tmp_path):
     run_experiment(cfg)
     after = sorted(p.stat().st_mtime for p in (dirs[0] / "episodes").glob("*.json"))
     assert before == after
+
+
+def test_react_yao_prompt_and_parse():
+    from agentbench.envs.base import TaskInfo
+    from agentbench.methods.react import first_message, parse
+    t = TaskInfo("0", "You are in the middle of a room.\nYour task is to: put a mug in sink.", "pick_heat_then_place")
+    msg = first_message("alfworld", t)
+    assert msg.startswith("Interact with a household to solve a task. Here are two examples.\n")
+    assert msg.count("Your task is to:") == 3 and "> think:" in msg and msg.endswith("put a mug in sink.")
+    assert "> think:" in first_message("sciworld", TaskInfo("1", "Your task is to boil water."))
+    assert "think:" in first_message("appworld", TaskInfo("x", "Task: x"))
+    alf = AlfWorldEnv({})
+    assert parse(alf, "> think: find a mug first") == ("think", "think: find a mug first", "think: find a mug first")
+    assert parse(alf, "> put mug 1 in sink 1")[:2] == ("act", "put mug 1 in/on sink 1")
+    assert parse(alf, "")[0] == "invalid"
+    aw = AppWorldEnv({})
+    assert parse(aw, "```python\nprint(1)\n```")[:2] == ("act", "print(1)")

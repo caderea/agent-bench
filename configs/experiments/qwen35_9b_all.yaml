@@ -1,6 +1,6 @@
 # Full Table-2 reproduction for Qwen3.5-9B.
 exp_name: qwen35_9b
-methods: [nothinking, reflact, vbl]
+methods: [nothinking, react, reflact, vbl]
 envs: [alfworld, sciworld, appworld_normal, appworld_challenge]
 n_runs: 1
 seeds: [0]

@@ -27,10 +27,11 @@ from . import logutil
 from .envs.base import make_env
 from .llm.client import LLM
 from .methods.base import run_linear
+from .methods.react import run_react
 from .methods.vbl import run_vbl
 from .report import summarize_case
 
-METHODS = {"nothinking": run_linear, "react": run_linear, "reflact": run_linear, "vbl": run_vbl}
+METHODS = {"nothinking": run_linear, "react": run_react, "reflact": run_linear, "vbl": run_vbl}
 log = logging.getLogger("agentbench.runner")
 
 

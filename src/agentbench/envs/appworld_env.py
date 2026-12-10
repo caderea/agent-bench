@@ -1,7 +1,51 @@
-"""AppWorld adapter (test_normal = 168, test_challenge = 417). Success = all unit tests pass."""
+"""AppWorld adapter (test_normal = 168, test_challenge = 417). Success = all unit tests pass.
+
+Clock isolation: in local mode AppWorld freezes the *whole process* clock at the task's date (freezegun,
+AppWorld._set_datetime) until the world is closed. The LLM client runs in the same process, so SigV4 request
+signing would use a 2023 timestamp and SageMaker rejects it ("Signature expired"). Fix, applied once per
+process before the first AppWorld is created:
+- botocore's clock helpers (get_current_datetime / credentials._local_now) are pointed at the real clock;
+- freezegun's ignore list gives real time.time()/monotonic() to the LLM client, urllib3 and logging.
+AppWorld's own APIs (httpx TestClient) and the agent's code still see the frozen task date. The world is closed
+right after evaluation so per-episode timing and the progress line use real time too.
+"""
 from __future__ import annotations
 
 import re
+
+_REAL_TIME_MODULES = ["botocore", "boto3", "urllib3", "agentbench.llm", "logging"]
+_clock_configured = False
+
+
+def _isolate_clock() -> None:
+    global _clock_configured
+    if _clock_configured:
+        return
+    import datetime as _dt
+    import sys
+    import warnings
+
+    import freezegun
+    from freezegun.api import real_datetime
+
+    freezegun.configure(extend_ignore_list=_REAL_TIME_MODULES)
+
+    def real_current_datetime(remove_tzinfo=True):
+        now = real_datetime.now(_dt.timezone.utc)
+        return now.replace(tzinfo=None) if remove_tzinfo else now
+
+    import botocore.auth, botocore.compat, botocore.credentials, botocore.endpoint, botocore.signers, botocore.utils  # noqa: E401,F401
+    for name, mod in list(sys.modules.items()):
+        if name.startswith("botocore") and hasattr(mod, "get_current_datetime"):
+            mod.get_current_datetime = real_current_datetime
+    from dateutil.tz import tzlocal
+    botocore.credentials._local_now = lambda: real_datetime.now(tzlocal())
+    try:
+        from urllib3.exceptions import SystemTimeWarning
+        warnings.filterwarnings("ignore", category=SystemTimeWarning)
+    except ImportError:
+        pass
+    _clock_configured = True
 
 from .base import Env, StepResult, TaskInfo
 
@@ -26,6 +70,7 @@ class AppWorldEnv(Env):
         from appworld import AppWorld
 
         self.close()
+        _isolate_clock()  # must run before AppWorld starts its freezer
         self._task_id = task_id
         self._world = AppWorld(task_id=task_id, experiment_name=self.cfg.get("experiment_name", "agentbench"))
         t = self._world.task
@@ -65,6 +110,7 @@ class AppWorldEnv(Env):
         d = tracker.to_dict() if hasattr(tracker, "to_dict") else {}
         n_pass = d.get("num_passes", len(d.get("passes", [])))
         n_tests = d.get("num_tests", n_pass + len(d.get("failures", [])))
+        self.close()  # unfreeze the process clock as soon as the episode is scored
         return {"success": bool(success), "reward": (n_pass / n_tests) if n_tests else float(bool(success)),
                 "tests_passed": n_pass, "tests_total": n_tests}
 

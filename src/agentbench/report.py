@@ -87,7 +87,8 @@ def report(exp_dir: Path) -> str:
     keys = sorted(rows, key=lambda k: (k[1], order.index(k[0]) if k[0] in order else 99))
     lines = [f"# Report: {exp_dir.name}", "",
              "Accuracy = success rate. Avg = per episode (mean ± std over runs); Total = summed over all "
-             "episodes and runs. Tokens = prompt + completion over every LLM call (Qwen3.5 tokenizer).", "",
+             "episodes and runs. Tokens = prompt + completion over every LLM call (counted as set by "
+             "`tokenizer` in each run's config.json). Paper columns are the VBL paper's Qwen3.5-9B numbers.", "",
              "| Method | Env | Runs | Episodes | Accuracy (%) | Paper (%) | Avg tokens | Total tokens "
              "| Avg steps | Total steps |",
              "|---|---|---|---|---|---|---|---|---|---|"]

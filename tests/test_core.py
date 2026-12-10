@@ -147,3 +147,26 @@ def test_react_yao_prompt_and_parse():
     assert parse(alf, "")[0] == "invalid"
     aw = AppWorldEnv({})
     assert parse(aw, "```python\nprint(1)\n```")[:2] == ("act", "print(1)")
+
+
+def test_server_usage_token_source():
+    class FakeBackend:
+        def __init__(self, usages):
+            self.usages = list(usages)
+
+        def generate(self, *a):
+            return "Action: look", self.usages.pop(0)
+
+    llm_cfg = {"backend": "mock", "max_retries": 3}
+    llm = LLM(llm_cfg, {"source": "server", "name": "unused"})
+    assert llm.counter is None
+    # first response lacks usage -> retried; second is counted from usage
+    llm.backend = FakeBackend([None, {"prompt_tokens": 120, "completion_tokens": 7}])
+    import agentbench.llm.client as c
+    c.time.sleep, orig = (lambda s: None), c.time.sleep
+    try:
+        llm.chat([{"role": "user", "content": "hi"}], max_tokens=10, call_type="executor", step=0)
+    finally:
+        c.time.sleep = orig
+    t = llm.ledger.totals()
+    assert (t["prompt_tokens"], t["completion_tokens"], t["total_tokens"]) == (120, 7, 127)

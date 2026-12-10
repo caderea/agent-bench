@@ -1,0 +1,26 @@
+# Same as qwen35_9b_all, but Qwen3.5-9B served through OpenRouter instead of SageMaker.
+#   export OPENROUTER_API_KEY=sk-or-...
+#   python scripts/run.py --config configs/experiments/qwen35_9b_openrouter.yaml --task_limit 3
+exp_name: qwen35_9b_openrouter
+methods: [nothinking, react, reflact, vbl]
+envs: [alfworld, sciworld, appworld_normal, appworld_challenge]
+n_runs: 1
+seeds: [0]
+max_workers: 8
+llm:
+  backend: openai
+  openai:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model: qwen/qwen3.5-9b
+    timeout: 300
+  extra_body:
+    # Thinking off (OpenRouter's switch; chat_template_kwargs is still sent too).
+    reasoning: {enabled: false}
+    # Only full-precision providers (several host fp8/fp4), and only those that honour
+    # every parameter we send (seed, stop, ...). Add `order: [deepinfra]` plus
+    # `allow_fallbacks: false` to pin a single provider for run-to-run consistency.
+    provider:
+      quantizations: [bf16]
+      require_parameters: true
+output_dir: results

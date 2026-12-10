@@ -77,13 +77,24 @@ class SageMakerBackend(_Backend):
 
 
 class OpenAIBackend(_Backend):
+    """Any OpenAI-compatible server: local vLLM, OpenRouter, ... Set `api_key_env` to read the
+    key from an environment variable instead of writing it into the config."""
+
     def __init__(self, cfg: dict):
+        import os
+
         from openai import OpenAI
 
         oc = cfg["openai"]
         self.cfg = cfg
         self.model = oc["model"]
-        self.client = OpenAI(base_url=oc["base_url"], api_key=oc.get("api_key", "EMPTY"))
+        api_key = oc.get("api_key", "EMPTY")
+        if oc.get("api_key_env"):
+            api_key = os.environ.get(oc["api_key_env"])
+            if not api_key:
+                raise RuntimeError(f"environment variable {oc['api_key_env']} is not set")
+        self.client = OpenAI(base_url=oc["base_url"], api_key=api_key,
+                             timeout=oc.get("timeout", 300), max_retries=0)
 
     def generate(self, messages, max_tokens, temperature, top_p, seed):
         body = _payload(self.cfg, messages, max_tokens, temperature, top_p, seed)
@@ -142,7 +153,14 @@ class LLM:
     def __init__(self, llm_cfg: dict, tok_cfg: dict):
         self.cfg = llm_cfg
         self.backend = make_backend(llm_cfg)
-        if llm_cfg.get("backend") == "mock" and tok_cfg.get("mock_char_counter", True):
+        # tokenizer.source: local (default) = count with the HF tokenizer below;
+        # server = use the provider's reported usage (its own tokenizer, what gets billed).
+        self.token_source = tok_cfg.get("source", "local")
+        if self.token_source not in ("local", "server"):
+            raise ValueError(f"unknown tokenizer.source {self.token_source!r}")
+        if self.token_source == "server":
+            self.counter = None
+        elif llm_cfg.get("backend") == "mock" and tok_cfg.get("mock_char_counter", True):
             self.counter = CharCounter()
         else:
             self.counter = TokenCounter(tok_cfg["name"], tok_cfg.get("enable_thinking", False))
@@ -162,6 +180,10 @@ class LLM:
                 t0 = time.time()
                 text, usage = self.backend.generate(messages, max_tokens, temp, top_p, seed)
                 dt = time.time() - t0
+                if self.token_source == "server" and not (
+                        usage and usage.get("prompt_tokens") is not None
+                        and usage.get("completion_tokens") is not None):
+                    raise RuntimeError(f"response has no usage (tokenizer.source=server): {usage!r}")
                 break
             except Exception as e:  # throttling / transient endpoint errors
                 last_err = e
@@ -169,10 +191,15 @@ class LLM:
                 time.sleep(min(60, 2 ** attempt + random.random()))
         else:
             raise RuntimeError(f"LLM call failed after retries: {last_err!r}")
+        if self.counter is None:
+            prompt_tokens, completion_tokens = usage["prompt_tokens"], usage["completion_tokens"]
+        else:
+            prompt_tokens = self.counter.count_prompt(messages)
+            completion_tokens = self.counter.count_text(text)
         rec = CallRecord(
             step=step, call_type=call_type,
-            prompt_tokens=self.counter.count_prompt(messages),
-            completion_tokens=self.counter.count_text(text),
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
             latency_s=round(dt, 3),
             server_prompt_tokens=(usage or {}).get("prompt_tokens"),
             server_completion_tokens=(usage or {}).get("completion_tokens"),

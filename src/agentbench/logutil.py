@@ -8,6 +8,15 @@ import time
 from pathlib import Path
 
 FMT = "%(asctime)s %(levelname)-7s %(message)s"
+# Libraries whose INFO lines (one per HTTP request, ...) would flood the progress log.
+# openai>=3 sends requests through httpx2/httpcore2, which log under their own names.
+NOISY = ("botocore", "boto3", "urllib3", "httpx", "httpcore", "httpx2", "httpcore2", "openai",
+         "transformers", "filelock")
+
+
+def _quiet_noisy() -> None:
+    for name in NOISY:
+        logging.getLogger(name).setLevel(logging.WARNING)
 
 
 def setup_main(log_file: Path) -> None:
@@ -20,8 +29,7 @@ def setup_main(log_file: Path) -> None:
     for h in (logging.StreamHandler(), logging.FileHandler(log_file, encoding="utf-8")):
         h.setFormatter(fmt)
         root.addHandler(h)
-    for noisy in ("botocore", "boto3", "urllib3", "httpx", "openai", "transformers", "filelock"):
-        logging.getLogger(noisy).setLevel(logging.WARNING)
+    _quiet_noisy()
 
 
 class _ToRoot(logging.Handler):
@@ -43,8 +51,7 @@ def worker_init(queue) -> None:
         root.removeHandler(h)
     root.addHandler(logging.handlers.QueueHandler(queue))
     root.setLevel(logging.INFO)
-    for noisy in ("botocore", "boto3", "urllib3", "httpx", "openai", "transformers", "filelock"):
-        logging.getLogger(noisy).setLevel(logging.WARNING)
+    _quiet_noisy()
 
 
 def fmt_eta(elapsed: float, done: int, total: int) -> str:

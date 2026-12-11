@@ -1,0 +1,89 @@
+{
+ "nothinking|alfworld": [
+  {
+   "n_episodes": 134,
+   "n_expected": null,
+   "n_errors": 0,
+   "success_rate": 85.82089552238806,
+   "avg_reward": 0.8582089552238806,
+   "avg_steps": 19.5,
+   "total_steps": 2613,
+   "total_prompt_tokens": 4332420,
+   "total_completion_tokens": 72445,
+   "total_tokens": 4404865,
+   "total_llm_calls": 2613,
+   "avg_ktok": 32.87212686567164,
+   "ktok_per_success": 38.30317391304348,
+   "total_tokens_by_call_type": {
+    "executor": 4404865
+   },
+   "avg_tokens_per_round": 1685.7500956754689
+  }
+ ],
+ "react|alfworld": [
+  {
+   "n_episodes": 134,
+   "n_expected": null,
+   "n_errors": 0,
+   "success_rate": 92.53731343283582,
+   "avg_reward": 0.9253731343283582,
+   "avg_steps": 20.440298507462686,
+   "total_steps": 2739,
+   "total_prompt_tokens": 5554253,
+   "total_completion_tokens": 54637,
+   "total_tokens": 5608890,
+   "total_llm_calls": 2739,
+   "avg_ktok": 41.85738805970149,
+   "ktok_per_success": 45.23298387096774,
+   "total_tokens_by_call_type": {
+    "executor": 5608890
+   },
+   "avg_tokens_per_round": 2047.7875136911282
+  }
+ ],
+ "reflact|alfworld": [
+  {
+   "n_episodes": 134,
+   "n_expected": null,
+   "n_errors": 0,
+   "success_rate": 96.26865671641791,
+   "avg_reward": 0.9626865671641791,
+   "avg_steps": 14.850746268656716,
+   "total_steps": 1990,
+   "total_prompt_tokens": 4080080,
+   "total_completion_tokens": 84325,
+   "total_tokens": 4164405,
+   "total_llm_calls": 1990,
+   "avg_ktok": 31.07764925373134,
+   "ktok_per_success": 32.28220930232558,
+   "total_tokens_by_call_type": {
+    "executor": 4164405
+   },
+   "avg_tokens_per_round": 2092.665829145729
+  }
+ ],
+ "vbl|alfworld": [
+  {
+   "n_episodes": 134,
+   "n_expected": null,
+   "n_errors": 0,
+   "success_rate": 90.29850746268657,
+   "avg_reward": 0.9029850746268657,
+   "avg_steps": 17.253731343283583,
+   "total_steps": 2312,
+   "total_prompt_tokens": 7571341,
+   "total_completion_tokens": 289737,
+   "total_tokens": 7861078,
+   "total_llm_calls": 4107,
+   "avg_ktok": 58.66476119402985,
+   "ktok_per_success": 64.9675867768595,
+   "total_tokens_by_call_type": {
+    "verify": 1506056,
+    "executor": 6105308,
+    "summarize": 107368,
+    "diagnose": 142346
+   },
+   "avg_tokens_per_round": 3394.247841105354
+  }
+ ]
+}

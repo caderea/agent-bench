@@ -50,6 +50,9 @@ To measure variance, set `temperature_override: 0.7` plus several `seeds` (the s
 For other formats, change only `SageMakerBackend.generate` in `src/agentbench/llm/client.py`.
 For endpoints using inference components, set `llm.sagemaker.inference_component`.
 
+**OpenRouter** (no SageMaker needed): `pip install -e '.[openai]'`, `export OPENROUTER_API_KEY=sk-or-...`, then use
+`configs/experiments/qwen35_9b_openrouter.yaml` (model `qwen/qwen3.5-9b`, thinking off, bf16 providers only).
+
 ## Token accounting
 
 Every LLM call (executor / verify / diagnose / summarize) is counted with the **Qwen3.5 tokenizer**:

@@ -1,0 +1,22 @@
+{
+ "n_episodes": 134,
+ "n_expected": null,
+ "n_errors": 0,
+ "success_rate": 90.29850746268657,
+ "avg_reward": 0.9029850746268657,
+ "avg_steps": 17.253731343283583,
+ "total_steps": 2312,
+ "total_prompt_tokens": 7571341,
+ "total_completion_tokens": 289737,
+ "total_tokens": 7861078,
+ "total_llm_calls": 4107,
+ "avg_ktok": 58.66476119402985,
+ "ktok_per_success": 64.9675867768595,
+ "total_tokens_by_call_type": {
+  "verify": 1506056,
+  "executor": 6105308,
+  "summarize": 107368,
+  "diagnose": 142346
+ },
+ "avg_tokens_per_round": 3394.247841105354
+}

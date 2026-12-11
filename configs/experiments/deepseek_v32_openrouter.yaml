@@ -1,0 +1,29 @@
+# DeepSeek-V3.2 through OpenRouter, all four methods on all four environments.
+#   export OPENROUTER_API_KEY=sk-or-...
+#   python scripts/run.py --config configs/experiments/deepseek_v32_openrouter.yaml --task_limit 3
+# Tokens are the provider's reported usage (DeepSeek's own tokenizer, what is billed):
+# total_tokens = sum over every LLM call of (prompt_tokens + completion_tokens).
+exp_name: deepseek_v32_openrouter
+methods: [nothinking, react, reflact, vbl]
+envs: [alfworld, sciworld, appworld_normal, appworld_challenge]
+n_runs: 1
+seeds: [0]
+max_workers: 4                  # only two providers qualify (below); lower it on 429s
+llm:
+  backend: openai
+  openai:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model: deepseek/deepseek-v3.2
+    timeout: 300
+  extra_body:
+    reasoning: {enabled: false}     # non-thinking mode
+    # DeepSeek's native precision is fp8 (DeepInfra serves fp4). require_parameters drops
+    # providers that ignore seed/stop (SiliconFlow), leaving Baidu and Featherless.
+    provider:
+      quantizations: [fp8]
+      require_parameters: true
+tokenizer:
+  source: server                    # count with the provider's usage, not a local tokenizer
+  name: deepseek-ai/DeepSeek-V3.2   # informational only when source=server
+output_dir: results

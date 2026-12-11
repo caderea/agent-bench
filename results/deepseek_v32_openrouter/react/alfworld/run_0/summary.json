@@ -1,0 +1,19 @@
+{
+ "n_episodes": 134,
+ "n_expected": null,
+ "n_errors": 0,
+ "success_rate": 92.53731343283582,
+ "avg_reward": 0.9253731343283582,
+ "avg_steps": 20.440298507462686,
+ "total_steps": 2739,
+ "total_prompt_tokens": 5554253,
+ "total_completion_tokens": 54637,
+ "total_tokens": 5608890,
+ "total_llm_calls": 2739,
+ "avg_ktok": 41.85738805970149,
+ "ktok_per_success": 45.23298387096774,
+ "total_tokens_by_call_type": {
+  "executor": 5608890
+ },
+ "avg_tokens_per_round": 2047.7875136911282
+}

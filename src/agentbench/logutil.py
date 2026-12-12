@@ -10,8 +10,10 @@ from pathlib import Path
 FMT = "%(asctime)s %(levelname)-7s %(message)s"
 # Libraries whose INFO lines (one per HTTP request, ...) would flood the progress log.
 # openai>=3 sends requests through httpx2/httpcore2, which log under their own names.
+# scienceworld logs "server running on port" with a bad format string (a "--- Logging error ---"
+# traceback per worker) and py4j logs every callback-server start; both are INFO.
 NOISY = ("botocore", "boto3", "urllib3", "httpx", "httpcore", "httpx2", "httpcore2", "openai",
-         "transformers", "filelock")
+         "transformers", "filelock", "scienceworld", "py4j")
 
 
 def _quiet_noisy() -> None:

@@ -42,6 +42,8 @@ def summarize_case(case_dir: Path, expected: int | None = None) -> dict:
     sr = 100.0 * sum(e["success"] for e in eps) / n if n else 0.0
     tot = sum(e["tokens"]["total_tokens"] for e in eps)
     ktok = tot / n / 1000 if n else 0.0
+    n_succ = sum(1 for e in eps if e["success"])
+    succ_tot = sum(e["tokens"]["total_tokens"] for e in eps if e["success"])
     by_type: dict[str, int] = {}
     for e in eps:
         for k, v in e["tokens"]["tokens_by_call_type"].items():
@@ -58,6 +60,10 @@ def summarize_case(case_dir: Path, expected: int | None = None) -> dict:
         "total_llm_calls": sum(e["tokens"]["n_llm_calls"] for e in eps),
         "avg_ktok": ktok,
         "ktok_per_success": (100 * ktok / sr) if sr else None,
+        # tokens of the solved episodes only: success_tokens / n_success
+        "n_success": n_succ,
+        "success_tokens": succ_tot,
+        "avg_ktok_success": (succ_tot / n_succ / 1000) if n_succ else None,
         "total_tokens_by_call_type": by_type,
         "avg_tokens_per_round": (tot / max(1, sum(len(e["rounds"]) for e in eps))),
     }

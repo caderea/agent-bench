@@ -147,3 +147,17 @@ def test_react_yao_prompt_and_parse():
     assert parse(alf, "")[0] == "invalid"
     aw = AppWorldEnv({})
     assert parse(aw, "```python\nprint(1)\n```")[:2] == ("act", "print(1)")
+
+
+def test_success_only_tokens(tmp_path):
+    # 2 episodes: solved one used 200 tokens, failed one 300 -> avg over solved = 0.2 kTok, kTok/S = 0.5
+    (tmp_path / "episodes").mkdir()
+    for i, (ok, tok) in enumerate([(True, 200), (False, 300)]):
+        ep = {"method": "react", "env": "alfworld", "run": 0, "task_id": str(i), "success": ok,
+              "reward": float(ok), "steps": 1, "calls": [], "rounds": [{"total_tokens": tok}],
+              "tokens": {"n_llm_calls": 1, "prompt_tokens": tok, "completion_tokens": 0,
+                         "total_tokens": tok, "tokens_by_call_type": {"executor": tok}}}
+        json.dump(ep, open(tmp_path / "episodes" / f"{i}.json", "w"))
+    s = summarize_case(tmp_path)
+    assert s["n_success"] == 1 and s["success_tokens"] == 200
+    assert abs(s["avg_ktok_success"] - 0.2) < 1e-9 and abs(s["ktok_per_success"] - 0.5) < 1e-9
